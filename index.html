@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma surpresa pra você</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;padding:24px;background:#22101a;color:#ffeaf0;font-family:Georgia,serif;text-align:center}
+main{margin:auto;width:100%;max-width:340px}
+h1{color:#ff4d79}
+input,button{width:100%;font:inherit;padding:14px;border-radius:10px;margin-bottom:12px;border:1px solid #ff4d79}
+input{background:#351b28;color:#ffeaf0}
+button{background:#ff4d79;color:#22101a;font-weight:bold}
+svg{width:240px;max-width:80%;fill:#ff4d79;animation:bate 1.2s infinite}
+@keyframes bate{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.1)}45%{transform:scale(1.07)}}
+p{line-height:1.6;font-size:1.15rem}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div id="login">
+    <h1>Uma surpresa pra você</h1>
+    <input id="usuario" placeholder="Usuário" autocapitalize="none">
+    <input id="senha" type="password" placeholder="Senha">
+    <button onclick="entrar()">Entrar</button>
+    <p id="erro"></p>
+  </div>
+  <div id="surpresa" hidden>
+    <svg viewBox="0 0 32 30"><path d="M16 29C6 21 1 16 1 9.5C1 4.5 4.8 1 9 1c3 0 5.6 1.7 7 4.3C17.4 2.7 20 1 23 1c4.2 0 8 3.5 8 8.5C31 16 26 21 16 29z"/></svg>
+    <h1>Me perdoa?</h1>
+    <p>Eu sei que errei e sinto muito por ter te magoado.<br>Você é muito importante pra mim.<br>Me desculpa?</p>
+  </div>
+</main>
+<script>
+function entrar(){
+  const u = document.getElementById("usuario").value.trim().toLowerCase();
+  const s = document.getElementById("senha").value;
+  if(u === "amor" && s === "1234"){
+    document.getElementById("login").hidden = true;
+    document.getElementById("surpresa").hidden = false;
+  } else {
+    document.getElementById("erro").textContent = "Usuário ou senha incorretos";
+  }
+}
+</script>
+</body>
+</html>
